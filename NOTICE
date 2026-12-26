@@ -1,0 +1,27 @@
+# NOTICE — Third-party components
+
+This repository only collects and documents a working OpenCore configuration for
+MECHREVO WUJIE 14 (Ryzen 7 7840HS / Radeon 780M) on macOS Tahoe 26.6.2.
+The documentation and the original configuration in this repository are released
+under MIT (see LICENSE). The following third-party components bundled in the
+Release EFI archive retain their own upstream licenses:
+
+| Component | Upstream | License (see upstream) |
+|---|---|---|
+| OpenCore, OpenCanopy, OpenRuntime, ResetNvramEntry, HfsPlus, apfs_aligned | acidanthera/OpenCorePkg | BSD-3-Clause (per upstream) |
+| Lilu, VirtualSMC, AppleMCEReporterDisabler, RestrictEvents, NVMeFix, AMFIPass, BlueToolFixup, BrightnessKeys, SMCBatteryManager, SMCLightSensor | acidanthera / lvs1974 projects | BSD-3-Clause (per upstream) |
+| VoodooPS2Controller, VoodooInput | acidanthera/VoodooPS2, VoodooInput | GPL-2.0 / per upstream |
+| VoodooI2C, VoodooI2CServices, VoodooGPIO, VoodooI2CHID | VoodooI2C/VoodooI2C | GPL-2.0 (per upstream) |
+| USBToolBox, UTBDefault | USBToolBox/kext, USBToolBox/tool | per upstream |
+| ECEnabler | 1Revenger1/ECEnabler | per upstream |
+| MtkWirelessWifi, MtkWirelessBT | Dino-VN/MtkWireless | GPL-2.0 / GPL-3.0 (per upstream) |
+| SimpleHDA | laobamac/SimpleHDA | per upstream |
+| PhxBringup / PhxAccel (PhxGPU stack) | luuumi-dev/nullarc | per upstream |
+| NMKbdBacklight | com.nullmoth.NMKbdBacklight | per upstream |
+| XhciNudge | local build (see EFI-CHANGELOG history) | per author |
+| AMDRadeonRDNA3 / ForgedInvariant / SimpleMtkBtFw | see upstream (disabled optional kexts) | per upstream |
+
+If you redistribute any binary kext, you must comply with that component's own
+license. This repository does not relicense third-party code.
+
+Suggested GenSMBIOS: https://github.com/corpnewt/GenSMBIOS
