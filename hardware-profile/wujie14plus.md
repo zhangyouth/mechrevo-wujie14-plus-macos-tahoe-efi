@@ -1,10 +1,10 @@
-# 机械革命 无界 14（MECHREVO WUJIE 14）— 硬件档案
+# 机械革命 无界 14+（MECHREVO WUJIE 14+）— 硬件档案
 
 > 仅硬件规格，不含序列号/MAC 等个人标识。
 
 | 项目 | 规格 |
 |---|---|
-| 机型 | MECHREVO WUJIE 14 |
+| 机型 | MECHREVO WUJIE 14+ |
 | BIOS | American Megatrends（见本机实际） |
 | CPU | AMD Ryzen 7 7840HS（Zen 4 / Phoenix，8C/16T） |
 | 核显 | AMD Radeon 780M（PCI `1002:15bf`，12 CU） |

@@ -1,14 +1,14 @@
-# 机械革命 无界 14（Ryzen 7 7840HS / Radeon 780M）— macOS Tahoe 26.6.2 OpenCore EFI
+# 机械革命 无界 14+（Ryzen 7 7840HS / Radeon 780M）— macOS Tahoe 26.6.2 OpenCore EFI
 
-[MECHREVO WUJIE 14] Ryzen 7 7840HS · Radeon 780M (1002:15bf) · 16 GB LPDDR5 · 2880×1800@120Hz
+[MECHREVO WUJIE 14+] Ryzen 7 7840HS · Radeon 780M (1002:15bf) · 16 GB LPDDR5 · 2880×1800@120Hz
 macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 
-本仓库整理并公开 **机械革命 无界 14（7840HS / 780M / RZ608）** 在 **macOS Tahoe 26.6.2** 上实测可用的 OpenCore 配置：
+本仓库整理并公开 **机械革命 无界 14+（7840HS / 780M / RZ608）** 在 **macOS Tahoe 26.6.2** 上实测可用的 OpenCore 配置：
 去敏后的 `EFI/OC/config.plist`、硬件档案、中文说明。**二进制整包（EFI 目录 zip）见 [Releases](../../releases) 附件。**
 
 ---
 
-## 核心实测状态（无界 14 · macOS 26.6.2）
+## 核心实测状态（无界 14+ · macOS 26.6.2）
 
 | 功能 | 组件 | 实机状态 |
 |---|---|---|
@@ -27,7 +27,7 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 
 | 项目 | 规格 |
 |---|---|
-| 机型 | 机械革命 无界 14（MECHREVO WUJIE 14） |
+| 机型 | 机械革命 无界 14+（MECHREVO WUJIE 14+） |
 | CPU | AMD Ryzen 7 7840HS（Zen 4 / Phoenix，8C/16T） |
 | 核显 | AMD Radeon 780M（`1002:15bf`，12 CU） |
 | 内存 | 16 GB LPDDR5-6400 |
@@ -47,7 +47,7 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 ├── LICENSE                        # 本仓库文档/配置的许可（MIT）
 ├── NOTICE                         # 第三方组件与归属（各组件遵循其上游许可）
 ├── hardware-profile/
-│   └── wujie14.md                 # 硬件档案（无个人数据）
+│   └── wujie14plus.md                 # 硬件档案（无个人数据）
 ├── EFI/OC/config.plist            # 去敏配置（可直接对照 / 覆盖你生成三码后的版本）
 └── (Releases 附件) WUJIE14-macOS-Tahoe-EFI-20261226.zip
                                    # 完整 EFI 目录（BOOT + OC：ACPI/Drivers/Kexts/Resources）

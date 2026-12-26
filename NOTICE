@@ -1,7 +1,7 @@
 # NOTICE — Third-party components
 
 This repository only collects and documents a working OpenCore configuration for
-MECHREVO WUJIE 14 (Ryzen 7 7840HS / Radeon 780M) on macOS Tahoe 26.6.2.
+MECHREVO WUJIE 14+ (Ryzen 7 7840HS / Radeon 780M) on macOS Tahoe 26.6.2.
 The documentation and the original configuration in this repository are released
 under MIT (see LICENSE). The following third-party components bundled in the
 Release EFI archive retain their own upstream licenses:
