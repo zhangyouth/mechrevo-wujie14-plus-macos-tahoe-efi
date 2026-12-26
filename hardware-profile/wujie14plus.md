@@ -28,3 +28,5 @@
 - 音频：内置扬声器（`SimpleHDA` 1.0.3 通用模式 `-shdavd`）
 - 电池：`SMCBatteryManager` + `ECEnabler`
 - 触控板：`VoodooI2C` + `VoodooI2CHID`（多指手势）
+- USB：全部接口可用（`USBToolBox` + `UTBDefault` + `XhciNudge`）
+- 隔空投送：可用（AirDrop，RZ608 + `MtkWirelessWifi` / `MtkWirelessBT`）

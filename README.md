@@ -20,8 +20,10 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 | 亮度键 | `BrightnessKeys` | ✅ Fn 亮度键可用 |
 | 触控板 | `VoodooI2C` 系（`093A:0255` @ `AMDI0010`） | ✅ 多指手势正常 |
 | 键盘 / USB 鼠标 | `VoodooPS2Controller`+`VoodooPS2Keyboard`、`USBToolBox`+`UTBDefault`、`XhciNudge` | ✅ 正常 |
+| USB 全部接口 | `USBToolBox` + `UTBDefault` + `XhciNudge` | ✅ 实机所有 USB 接口均可用（U 盘/键鼠/手机等） |
+| 隔空投送（AirDrop） | `MtkWirelessWifi` + `MtkWirelessBT` | ✅ 实测可用（RZ608） |
 | 环境光 / 键盘背光 | `SMCLightSensor`、`NMKbdBacklight` | ⚠ 条目已启用但未 attach（不影响其它功能） |
-| USB / 显示输出 / 休眠等 | — | 未完整验证 |
+| 外接显示输出 / 休眠等 | — | 未完整验证 |
 
 ## 硬件与系统配置
 
