@@ -25,3 +25,10 @@ If you redistribute any binary kext, you must comply with that component's own
 license. This repository does not relicense third-party code.
 
 Suggested GenSMBIOS: https://github.com/corpnewt/GenSMBIOS
+
+## Reference projects & special thanks
+
+- lhdswl/mechrevo-wujie14-macos-tahoe — the main reference for the 2026-12-27 driver upgrade
+  (PhxBringup Build 74 / PhxS0ix / PhxCPPC / PhxNativeMetal / VCN 4.0.2 / WujieBar and deployment scripts).
+  All those components retain their own upstream licenses (see the reference repository).
+- luuumi-dev/nullarc, QiRanChenk/nullarc, nullmoth/nvidia-macos-driver — upstream PhxGPU / nullarc stack.

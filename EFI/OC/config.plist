@@ -70,6 +70,14 @@
 				<key>Path</key>
 				<string>SSDT-ALIBFix.aml</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>SSDT-DEEPIDLE.aml</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-DEEPIDLE.aml</string>
+			</dict>
 		</array>
 		<key>Delete</key>
 		<array/>
@@ -349,24 +357,6 @@
 			</dict>
 			<dict>
 				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>ForgedInvariant.kext</string>
-				<key>Comment</key>
-				<string>org.ChefKiss.ForgedInvariant</string>
-				<key>Enabled</key>
-				<false/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/ForgedInvariant</string>
-				<key>MaxKernel</key>
-				<string>25.99.99</string>
-				<key>MinKernel</key>
-				<string>25.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
 				<string>RestrictEvents.kext</string>
@@ -567,6 +557,42 @@
 				<key>Arch</key>
 				<string>x86_64</string>
 				<key>BundlePath</key>
+				<string>PhxS0ix.kext</string>
+				<key>Comment</key>
+				<string>PhxS0ix 21.5.0 (AMD Phoenix S0ix / Deep Idle)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/PhxS0ix</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>PhxCPPC.kext</string>
+				<key>Comment</key>
+				<string>PhxCPPC 1.0.3 (AMD Zen 4 CPPC/EPP)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/PhxCPPC</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
 				<string>XhciNudge.kext</string>
 				<key>Comment</key>
 				<string>Fix AMD USB input lag and XHCI stalls</string>
@@ -664,24 +690,6 @@
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/SMCLightSensor</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string></string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
-				<string>SimpleMtkBtFw.kext</string>
-				<key>Comment</key>
-				<string></string>
-				<key>Enabled</key>
-				<false/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/SimpleMtkBtFw</string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
@@ -792,24 +800,6 @@
 				<string>Contents/MacOS/NMKbdBacklight</string>
 				<key>MaxKernel</key>
 				<string></string>
-				<key>MinKernel</key>
-				<string>24.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>AMDRadeonRDNA3.kext</string>
-				<key>Comment</key>
-				<string>NullMoth experimental driver, off: turn it on in the 1401 Mac app (Experimental drivers)</string>
-				<key>Enabled</key>
-				<false/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/AMDRadeonRDNA3</string>
-				<key>MaxKernel</key>
-				<string>26.99.99</string>
 				<key>MinKernel</key>
 				<string>24.0.0</string>
 				<key>PlistPath</key>

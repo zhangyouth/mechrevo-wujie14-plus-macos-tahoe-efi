@@ -3,8 +3,12 @@
 [MECHREVO WUJIE 14+] Ryzen 7 7840HS · Radeon 780M (1002:15bf) · 16 GB LPDDR5 · 2880×1800@120Hz
 macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 
-本仓库整理并公开 **机械革命 无界 14+（7840HS / 780M / RZ608）** 在 **macOS Tahoe 26.6.2** 上实测可用的 OpenCore 配置：
-去敏后的 `EFI/OC/config.plist`、硬件档案、中文说明。**二进制整包（EFI 目录 zip）见 [Releases](../../releases) 附件。**
+![macOS 系统信息（MacBookPro16,2 / Radeon 780M / Tahoe 26.6.2）](docs/screenshot-macos.png)
+
+本仓库整理并公开 **机械革命 无界 14+（7840HS / 780M / RZ608）** 在 **macOS Tahoe 26.6.2** 上实测可用的 OpenCore 配置与说明：
+去敏后的 `EFI/`（`BOOT/` + `OC/`，config 三码为占位符）、硬件档案与升级记录。**二进制整包见 [Releases](../../releases) 附件。**
+
+> **2026-12-27 更新（v2.0.0）**：内核驱动升级到 `PhxBringup` **Build 74**，新增 `PhxS0ix 21.5.0`、`PhxCPPC 1.0.3`、`SSDT-DEEPIDLE.aml`；用户态 Metal 切换到零 Vulkan 的 `PhxNativeMetal`（M10B v36）；VCN 4.0.2 全格式硬编解已部署；内部 Windows ESP 已同步该最终版 EFI。详见 [docs/2026-12-27-upgrade.md](docs/2026-12-27-upgrade.md)。
 
 ---
 
@@ -12,18 +16,22 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 
 | 功能 | 组件 | 实机状态 |
 |---|---|---|
-| 显卡加速 Metal 3 / 2880×1800 120Hz | `PhxBringup`（EFI）+ 用户态 `PhxAccel` / `NVMTLDriver`（另装，不在 EFI 内） | ✅ Metal 3；内屏 2880×1800、HiDPI 1440×900@120Hz |
+| 显卡加速 Metal 3 / 2880×1800 120Hz | `PhxBringup` **Build 74**（EFI）+ `PhxAccel` + `PhxNativeMetal`（系统卷） | ✅ Metal 3；内屏 2880×1800、HiDPI 1440×900@120Hz |
+| 原生 Metal（零 Vulkan） | `PhxNativeMetal` **M10B v36**（系统卷 `NVMTLDriver.bundle`，可 `switch_metal_driver.sh` A/B 切换） | ✅ 已激活 + WindowServer opt-in；原厂 RADV 保留可秒切 |
+| 视频硬解 / 硬编 | VCN 4.0.2 全套（`PhxVADriver` / `AMDRadeonVADriver2` / `PhxAV1VideoDecoder` + `vcn_4_0_2.bin`，系统卷） | ✅ H.264 / HEVC 8·10-bit / VP9 / AV1；`debug.phxvcn=1`、`debug.phx_av1_cap=1` |
+| 电源 / 深度睡眠 | `PhxS0ix.kext` **21.5.0** + `PhxCPPC.kext` **1.0.3** + `SSDT-DEEPIDLE.aml`（EFI）+ 系统卷守护 | ✅ 已启用（配合 `local.phxs0ixd` / `local.phxcppcd`） |
 | Wi-Fi | `MtkWirelessWifi` 1.1.3（RZ608 `14c3:0608`） | ✅ 正常上网 |
 | 蓝牙 | `MtkWirelessBT` 1.1.3 + `BlueToolFixup` | ✅ 正常 |
+| 隔空投送（AirDrop） | `MtkWirelessWifi` + `MtkWirelessBT` | ✅ 实测可用（RZ608） |
 | 音频 | `SimpleHDA` 1.0.3（通用模式 `-shdavd`）+ `DisableLinkeditJettison=true` | ✅ 内置扬声器/耳机输出 |
 | 电池 | `SMCBatteryManager` + `ECEnabler` | ✅ 电量/健康正常读数 |
 | 亮度键 | `BrightnessKeys` | ✅ Fn 亮度键可用 |
 | 触控板 | `VoodooI2C` 系（`093A:0255` @ `AMDI0010`） | ✅ 多指手势正常 |
-| 键盘 / USB 鼠标 | `VoodooPS2Controller`+`VoodooPS2Keyboard`、`USBToolBox`+`UTBDefault`、`XhciNudge` | ✅ 正常 |
-| USB 全部接口 | `USBToolBox` + `UTBDefault` + `XhciNudge` | ✅ 实机所有 USB 接口均可用（U 盘/键鼠/手机等） |
-| 隔空投送（AirDrop） | `MtkWirelessWifi` + `MtkWirelessBT` | ✅ 实测可用（RZ608） |
+| 键盘 / USB | `VoodooPS2Controller`+`VoodooPS2Keyboard`、`USBToolBox`+`UTBDefault`、`XhciNudge` | ✅ 键盘正常；**USB 全部接口可用** |
 | 环境光 / 键盘背光 | `SMCLightSensor`、`NMKbdBacklight` | ⚠ 条目已启用但未 attach（不影响其它功能） |
-| 外接显示输出 / 休眠等 | — | 未完整验证 |
+| 外接显示输出 | — | 未完整验证 |
+
+> 说明：EFI 只负责引导与内核侧 kext（`PhxBringup` / `PhxS0ix` / `PhxCPPC` 等）。`PhxAccel`、`PhxNativeMetal`、VCN 三件套、`/Users/Shared/gpu` 运行时属于 **macOS 系统卷（APFS）**，需按参考项目另行安装/部署；Windows 侧不能也不需修改它们。
 
 ## 硬件与系统配置
 
@@ -48,16 +56,21 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 ├── README.md                      # 本文件
 ├── LICENSE                        # 本仓库文档/配置的许可（MIT）
 ├── NOTICE                         # 第三方组件与归属（各组件遵循其上游许可）
+├── docs/
+│   ├── screenshot-macos.png       # 实机截图（系统信息）
+│   └── 2026-12-27-upgrade.md      # 2026-12-27 驱动/EFI 升级记录
 ├── hardware-profile/
-│   └── wujie14plus.md                 # 硬件档案（无个人数据）
-├── EFI/OC/config.plist            # 去敏配置（可直接对照 / 覆盖你生成三码后的版本）
-└── (Releases 附件) WUJIE14-macOS-Tahoe-EFI-20261226.zip
-                                   # 完整 EFI 目录（BOOT + OC：ACPI/Drivers/Kexts/Resources）
+│   └── wujie14plus.md             # 硬件档案（无个人数据）
+├── EFI/                           # 与 2026-12-27 实机一致的 OpenCore EFI（config 已去敏）
+│   ├── BOOT/                      # BOOTx64.efi（OpenCore 引导器）
+│   └── OC/                        # OpenCore.efi / config.plist / ACPI(9) / Drivers(5) / Kexts(24 包) / Resources
+└── (Releases 附件) WUJIE14PLUS-macOS-Tahoe-EFI-20261227.zip
+                                   # 完整 EFI 目录压缩包
 ```
 
 ## 使用前须知与免责声明（必读）
 
-1. **三码（SMBIOS）必须自己填**：本仓库 `config.plist` 中 `PlatformInfo > Generic` 已脱敏：
+1. **三码（SMBIOS）必须自己填**：本仓库 `EFI/OC/config.plist` 的 `PlatformInfo > Generic` 已脱敏：
    `SystemSerialNumber=REPLACE-WITH-GENSMBIOS-SERIAL`、`MLB=REPLACE-WITH-GENSMBIOS-MLB`、
    `SystemUUID=00000000-...`、`ROM=000000000000`。请用
    [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 生成 `MacBookPro16,2` 的 SN + MLB / UUID，
@@ -77,10 +90,11 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
   `AllowSetDefault=true`（菜单里 Ctrl+Enter 设默认启动项）、`RequestBootVarRouting=true`
 - `DeviceProperties` 为空（`-shdavd` 通用模式不需要 layout-id）
 - NVRAM 保留了 `phxfb-boot`（nullarc GPU 武装标记；未安装用户态 GPU 驱动时可忽略）
-- ACPI 8 张：`SSDT-ALS0 / EC / PLUG-ALT / PNLF / USB-Reset / USBX / XOSI / ALIBFix`
+- **ACPI 9 张**：`SSDT-ALS0 / EC / PLUG-ALT / PNLF / USB-Reset / USBX / XOSI / ALIBFix / DEEPIDLE`
 - Drivers 5 个：`apfs_aligned / HfsPlus / OpenCanopy / OpenRuntime / ResetNvramEntry`
+- `Misc>Debug>ApplePanic=true`；`Kernel>Emulate>DummyPowerManagement=true`；`ScanPolicy=0`
 
-## 已启用 kext（26 条）
+## 已启用 kext（28 条）
 
 | kext | 版本 | 作用 |
 |---|---|---|
@@ -92,7 +106,9 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 | USBToolBox + UTBDefault | 1.2.0 / 1.0 | USB 端口映射 |
 | VoodooPS2Controller + VoodooPS2Keyboard | 2.3.8 | PS/2 键盘 |
 | AMFIPass | 1.4.1 | 配合 `amfi=0x80` |
-| PhxBringup | 1.0.0 | 780M 引导（EFI 侧） |
+| **PhxBringup** | **Build 74** | 780M 引导 / GPU 内核（EFI 侧） |
+| **PhxS0ix** | **21.5.0** | 真硬件 S0i3 深度睡眠内核组件 |
+| **PhxCPPC** | **1.0.3** | Zen 4 CPPC / 电池冷启防锁频 |
 | XhciNudge | 1.0.0 | AMD XHCI 输入延迟修复 |
 | BlueToolFixup | 2.7.3 | 非 Apple 蓝牙支持 |
 | MtkWirelessWifi | 1.1.3 | RZ608 Wi-Fi |
@@ -104,7 +120,7 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 | NMKbdBacklight | 1.0.0 | 键盘背光（启用未 attach） |
 | VoodooI2C + VoodooI2CServices + VoodooGPIO + VoodooInput + VoodooI2CHID | 2.9.1 | I2C 触控板 |
 
-包内另带但**关闭**的：`AMDRadeonRDNA3.kext`（24MB 实验显卡，备选）、`ForgedInvariant.kext`、`SimpleMtkBtFw.kext`（旧蓝牙固件，与 MtkWirelessBT 冲突勿开）、`VoodooPS2` 的 `VoodooInput/VoodooPS2Mouse/VoodooPS2Trackpad` 插件。
+仓库中只带被引用的 24 个 kext 包 + 9 张 ACPI；未启用的可选件（`AMDRadeonRDNA3` / `ForgedInvariant` / `SimpleMtkBtFw`）与其配置条目已从发布版移除（需要时可从上游/旧 Release v1.0.0 取回）。
 
 ## ⚠ 已知坑（务必看）
 
@@ -115,28 +131,45 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 2. **`PhxBringup.kext` 匹配 ID**：上游 v0.4.0-alpha 发行包 `Info.plist` 只写了 `0x19001002`（8845HS），
    7840HS 的 `0x15bf1002` 匹配不上会报 `NMXAccel did not start`。本包已改为
    `0x19001002 0x15bf1002 0x15c81002 0x164e1002`（与上游 main 分支一致）。
-3. **GPU 用户态不在 EFI 里**：EFI 只带 `PhxBringup.kext`；完整 Metal 加速需要另行安装
-   `PhxAccel.kext`（进 Auxiliary Kernel Collection）、`NVMTLDriver.bundle`/`nvmtl`、`/Users/Shared/gpu` 等
-   （参考 [luuumi-dev/nullarc](https://github.com/luuumi-dev/nullarc)）。未装时系统走固件帧缓冲（可用但慢）。
+3. **GPU 用户态不在 EFI 里**：EFI 只带内核/引导 kext（`PhxBringup`/`PhxS0ix`/`PhxCPPC` + `SSDT-DEEPIDLE`）；
+   完整的 Metal 加速、`PhxNativeMetal`、VCN 4.0.2、S0i3 守护（`/Users/Shared/gpu`）需要按参考项目
+   [lhdswl/mechrevo-wujie14-macos-tahoe](https://github.com/lhdswl/mechrevo-wujie14-macos-tahoe) 与
+   [luuumi-dev/nullarc](https://github.com/luuumi-dev/nullarc) 在 macOS 侧部署。
 4. `SimpleHDA` 依赖 `-shdavd` 与 `DisableLinkeditJettison=true`，两者缺一会无声或加载失败。
 5. 环境光 / 键盘背光两个 kext 已启用但本机未 attach（未解决，不影响其它功能）。
+6. **三枚 VideoToolbox 插件权限须 755**（`PhxVADriver.bundle` / `AMDRadeonVADriver2.bundle` /
+   `PhxAV1VideoDecoder.bundle`）；重跑安装脚本后注意 `sudo chmod -R a+rX` 校正，否则视频会绿屏/卡顿。
 
 ## 安装使用
 
-1. 下载 Releases 里的 `WUJIE14-macOS-Tahoe-EFI-20261226.zip`，解压出 `EFI/`；
+1. 下载 Releases 里的 `WUJIE14PLUS-macOS-Tahoe-EFI-20261227.zip`，解压出 `EFI/`；
 2. 按上文生成三码，替换 `EFI/OC/config.plist` 里 `PlatformInfo > Generic` 的 4 个占位字段；
-3. 拷贝到 U 盘或内置盘 ESP 的 `EFI/`（与 Windows 共用 ESP 时只新建 `EFI/OC`，添加指向 `\EFI\OC\OpenCore.efi` 的启动项，不要覆盖 `EFI/Microsoft` 与原有 `EFI/BOOT`）；
+3. 拷贝到 U 盘或内置盘 ESP 的 `EFI/`（与 Windows 共用 ESP 时只新建 `EFI/OC`，添加指向 `\EFI\OC\OpenCore.efi` 或 `\EFI\OC\BOOTx64.efi` 的启动项，不要覆盖 `EFI/Microsoft` 与原有 `EFI/BOOT`）；
 4. BIOS：关闭 Secure Boot / CSM，UEFI 启动；首次建议保留 `-v`。
+5. 若要把 EFI 写进 Windows 盘的 EFI 分区（脱离 U 盘启动）：本仓库 `EFI/OC/BOOTx64.efi` 是 OpenCore 引导器，
+   把固件启动项指向 `\EFI\OC\BOOTx64.efi` 即可（部分 AMI 固件不直接引导 `OpenCore.efi`）。
 
 ## 更新记录
 
-- **2026-12-26**：首个公开版本（v1.0.0）——26 个 kext 全功能配置；触控板（VoodooI2C）、电池+ECEnabler、亮度键、Wi-Fi/蓝牙、SimpleHDA 音频、PhxBringup GPU 引导；去敏 config；README / NOTICE / LICENSE。
+- **2026-12-27（v2.0.0）**：
+  - 内核：`PhxBringup` **Build 74**、`PhxAccel` 0.1、`AuxKC` 更新；
+  - 新增 `PhxS0ix` 21.5.0、`PhxCPPC` 1.0.3、`SSDT-DEEPIDLE.aml`（启用 kext 28 个、ACPI 9 张）；
+  - 用户态 Metal：`PhxNativeMetal` M10B v36（零 Vulkan）激活 + WindowServer opt-in；
+  - VCN 4.0.2 全格式硬编解（H.264/HEVC/VP9/AV1）部署并实测；
+  - 内部 Windows ESP 同步最终版 EFI（精简 21.8 MB，config 去敏后入仓）；去掉 3 个未启用可选件与旧 config 备份；
+  - 新增实机截图 `docs/screenshot-macos.png` 与升级记录 `docs/2026-12-27-upgrade.md`。
+- **2026-12-26（v1.0.0）**：首个公开版本——26 个 kext 全功能配置（触控板 VoodooI2C、电池+ECEnabler、亮度键、Wi-Fi/蓝牙、SimpleHDA 音频、PhxBringup GPU 引导、隔空投送、USB 全接口）；去敏 config；README / NOTICE / LICENSE。
 
-## 致谢与许可
+## 参考项目与致谢
 
-- [Acidanthera](https://github.com/acidanthera)：OpenCore、Lilu、VirtualSMC、RestrictEvents、NVMeFix、AMFIPass、AppleALC、BlueToolFixup
-- [Dino-VN/MtkWireless](https://github.com/Dino-VN/MtkWireless)：RZ608 Wi-Fi / 蓝牙
-- [laobamac/SimpleHDA](https://github.com/laobamac/SimpleHDA)：Tahoe 音频
-- [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C)、[USBToolBox](https://github.com/USBToolBox/kext)、[ECEnabler](https://github.com/1Revenger1/ECEnabler)、[BrightnessKeys](https://github.com/acidanthera/BrightnessKeys)
-- [luuumi-dev/nullarc](https://github.com/luuumi-dev/nullarc)：PhxBringup / PhxAccel
-- 本仓库文档与配置以 MIT 发布（见 `LICENSE`）；第三方 kext 与二进制按各自上游许可证（见 `NOTICE`）。
+本项目能跑起来离不开这些开源项目的作者与维护者，特别感谢：
+
+- **[lhdswl/mechrevo-wujie14-macos-tahoe](https://github.com/lhdswl/mechrevo-wujie14-macos-tahoe)** —— 同机型（无界 14 / 7840HS / 780M）的整套 macOS Tahoe 驱动与工具链，**本机 2026-12-27 的全部驱动升级（PhxBringup B74 / PhxS0ix / PhxCPPC / PhxNativeMetal / VCN 4.0.2 / WujieBar / 各类部署脚本）均来自该仓库**，本文档的很多经验（红线、坑位、验证方法）也直接来自它；
+- **[luuumi-dev/nullarc](https://github.com/luuumi-dev/nullarc)**、**[QiRanChenk/nullarc](https://github.com/QiRanChenk/nullarc)**、**[nullmoth/nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver)** —— PhxGPU / nullarc 驱动体系的上游；
+- **[Acidanthera](https://github.com/acidanthera)** —— OpenCore、Lilu、VirtualSMC、RestrictEvents、NVMeFix、AMFIPass、BlueToolFixup、BrightnessKeys 等；
+- **[Dino-VN/MtkWireless](https://github.com/Dino-VN/MtkWireless)** —— RZ608 Wi-Fi / 蓝牙；
+- **[laobamac/SimpleHDA](https://github.com/laobamac/SimpleHDA)** —— Tahoe 音频（`-shdavd` 通用模式）；
+- **[VoodooI2C](https://github.com/VoodooI2C/VoodooI2C)**、**[USBToolBox](https://github.com/USBToolBox/kext)**、**[ECEnabler](https://github.com/1Revenger1/ECEnabler)**、**[corpnewt/GenSMBIOS](https://github.com/corpnewt/GenSMBIOS)**；
+- 以及所有提交 issue / PR / 测试反馈的社区用户。
+
+本仓库的文档与自有配置以 MIT 发布（见 `LICENSE`）；第三方 kext / 二进制按各自上游许可证（见 `NOTICE`）。
