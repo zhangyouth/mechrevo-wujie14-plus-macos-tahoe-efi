@@ -9,6 +9,8 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 去敏后的 `EFI/`（`BOOT/` + `OC/`，config 三码为占位符）、硬件档案与升级记录。**二进制整包见 [Releases](../../releases) 附件。**
 
 > **2026-12-27 更新（v2.0.0）**：内核驱动升级到 `PhxBringup` **Build 74**，新增 `PhxS0ix 21.5.0`、`PhxCPPC 1.0.3`、`SSDT-DEEPIDLE.aml`；用户态 Metal 切换到零 Vulkan 的 `PhxNativeMetal`（M10B v36）；VCN 4.0.2 全格式硬编解已部署；内部 Windows ESP 已同步该最终版 EFI。详见 [docs/2026-12-27-upgrade.md](docs/2026-12-27-upgrade.md)。
+>
+> **2026-12-28 更新（v2.1.0）**：`boot-args` 追加 `-mtkbtanybuild`（修复 iPhone 看不到 Mac 的隔空投送）；BIOS UMA Frame Buffer 由 4G 调回 512M（不改 EFI，可用内存多约 5.5GB）。详见 [docs/2026-12-28-update.md](docs/2026-12-28-update.md)。
 
 ---
 
@@ -21,8 +23,8 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 | 视频硬解 / 硬编 | VCN 4.0.2 全套（`PhxVADriver` / `AMDRadeonVADriver2` / `PhxAV1VideoDecoder` + `vcn_4_0_2.bin`，系统卷） | ✅ H.264 / HEVC 8·10-bit / VP9 / AV1；`debug.phxvcn=1`、`debug.phx_av1_cap=1` |
 | 电源 / 深度睡眠 | `PhxS0ix.kext` **21.5.0** + `PhxCPPC.kext` **1.0.3** + `SSDT-DEEPIDLE.aml`（EFI）+ 系统卷守护 | ✅ 已启用（配合 `local.phxs0ixd` / `local.phxcppcd`） |
 | Wi-Fi | `MtkWirelessWifi` 1.1.3（RZ608 `14c3:0608`） | ✅ 正常上网 |
-| 蓝牙 | `MtkWirelessBT` 1.1.3 + `BlueToolFixup` | ✅ 正常 |
-| 隔空投送（AirDrop） | `MtkWirelessWifi` + `MtkWirelessBT` | ✅ 实测可用（RZ608） |
+| 蓝牙 | `MtkWirelessBT` 1.1.3 + `BlueToolFixup`（boot-arg `-mtkbtanybuild`） | ✅ 正常 |
+| 隔空投送（AirDrop） | `MtkWirelessWifi` + `MtkWirelessBT`（`-mtkbtanybuild`） | ✅ 实测可用（RZ608） |
 | 音频 | `SimpleHDA` 1.0.3（通用模式 `-shdavd`）+ `DisableLinkeditJettison=true` | ✅ 内置扬声器/耳机输出 |
 | 电池 | `SMCBatteryManager` + `ECEnabler` | ✅ 电量/健康正常读数 |
 | 亮度键 | `BrightnessKeys` | ✅ Fn 亮度键可用 |
@@ -58,7 +60,8 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 ├── NOTICE                         # 第三方组件与归属（各组件遵循其上游许可）
 ├── docs/
 │   ├── screenshot-macos.png       # 实机截图（系统信息）
-│   └── 2026-12-27-upgrade.md      # 2026-12-27 驱动/EFI 升级记录
+│   ├── 2026-12-27-upgrade.md      # 2026-12-27 驱动/EFI 升级记录
+│   └── 2026-12-28-update.md       # 2026-12-28 更新记录（-mtkbtanybuild / BIOS UMA 512M）
 ├── hardware-profile/
 │   └── wujie14plus.md             # 硬件档案（无个人数据）
 ├── EFI/                           # 与 2026-12-27 实机一致的 OpenCore EFI（config 已去敏）
@@ -82,7 +85,7 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 ## 关键配置摘要（`EFI/OC/config.plist`）
 
 - **boot-args**：
-  `-v debug=0x100 keepsyms=1 amfi=0x80 amfi_get_out_of_my_way=0x1 -amfipassbeta phxdebug=1 ipc_control_port_options=0 xhcinudge=1 revpatch=sbvmm -shdavd`
+  `-v debug=0x100 keepsyms=1 amfi=0x80 amfi_get_out_of_my_way=0x1 -amfipassbeta phxdebug=1 ipc_control_port_options=0 xhcinudge=1 revpatch=sbvmm -shdavd -mtkbtanybuild`
 - `csr-active-config = 7F080000`；`SecureBootModel = Disabled`；`Booter>Quirks>DisableVariableWrite = true`
 - `Kernel>Quirks>DisableLinkeditJettison = true`（SimpleHDA 需要）
 - `UEFI>Output>Resolution = 2880x1800`（无 GPU / 排障时可降到 1280x720 减轻渲染负担）
@@ -151,6 +154,7 @@ macOS Tahoe 26.6.2 (25G83) · OpenCore 1.0.9 · SMBIOS `MacBookPro16,2`
 
 ## 更新记录
 
+- **2026-12-28（v2.1.0）**：`boot-args` 追加 `-mtkbtanybuild`——修复 iPhone 看不到 Mac 的隔空投送（`MtkWirelessBT` 在 26.6.2 / 25G83 上按未知构建启用字节补丁）；BIOS UMA Frame Buffer 4G→512M（不改 EFI，kernel_task 8892→3317 MB、wired 9.49→3.91 GB、空闲 26%→75%，多约 5.5 GB 可用内存）；详见 `docs/2026-12-28-update.md`。
 - **2026-12-27（v2.0.0）**：
   - 内核：`PhxBringup` **Build 74**、`PhxAccel` 0.1、`AuxKC` 更新；
   - 新增 `PhxS0ix` 21.5.0、`PhxCPPC` 1.0.3、`SSDT-DEEPIDLE.aml`（启用 kext 28 个、ACPI 9 张）；
