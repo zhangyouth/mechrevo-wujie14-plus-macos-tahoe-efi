@@ -15,9 +15,9 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>21.5.0</string>
+	<string>22.7.0</string>
 	<key>CFBundleVersion</key>
-	<string>21.5.0</string>
+	<string>22.7.0</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>PhxS0ix</key>
